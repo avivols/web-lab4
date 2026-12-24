@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>statistics</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <script th:src="@{/statistics.js}" defer></script>
+</head>
+<body>
+<div id="header">
+    <p>Статистика</p>
+    <a th:href="@{/}">К форме</a>
+</div>
+
+<main class="statistics">
+    <table class="statisticsTable">
+        <thead>
+        <tr>
+            <th>Всего точек</th>
+            <th>Попадания</th>
+            <th>Промахи</th>
+            <th>Последняя очистка</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td th:text="${total}">0</td>
+            <td th:text="${hits}">0</td>
+            <td th:text="${misses}">0</td>
+            <td th:text="${lastClearedAt == null
+                ? 'очистка ещё не выполнялась'
+                : #temporals.format(lastClearedAt, 'dd.MM.yyyy HH:mm:ss')}">
+                очистка ещё не выполнялась
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <button type="button" id="openClearModal">Очистить статистику</button>
+</main>
+
+<div id="clearModal" hidden>
+    <div class="modalContent" role="dialog" aria-modal="true"
+         aria-labelledby="clearTitle">
+        <h2 id="clearTitle">Очистить статистику?</h2>
+
+        <form method="post" th:action="@{/clear}">
+            <button type="button" id="cancelClear">Отмена</button>
+            <button type="submit">Да, очистить</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

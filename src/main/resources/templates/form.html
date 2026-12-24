@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>form</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <script th:src="@{/script.js}" defer></script>
+</head>
+<body>
+<div id="header">
+    <p>Авилова Арина Андреевна</p>
+    <p>Группа P3230</p>
+    <p>Вариант 797441</p>
+    <a th:href="@{/statistics}">Статистика</a>
+</div>
+
+<div id="mainContent">
+<canvas id="canvas" width="500" height="500"></canvas>
+
+<form id="pointForm" method="post" th:action="@{/check}">
+    <fieldset>
+        <legend>Ввод координат</legend>
+    <label for="xValue">X:</label>
+    <select id="xValue" name="x">
+        <option value="" selected disabled>Выберите X</option>
+        <option value="-3">-3</option>
+        <option value="-2">-2</option>
+        <option value="-1">-1</option>
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+    <br>
+    <label for="yValue">Y (-5..3):</label>
+    <input type="text" id="yValue" name="y">
+    <br>
+    <div id="rRadios">
+        <span>R:</span>
+        <input type="radio" id="r1" name="r" value="1" th:checked="${selectedR == '1'}"><label for="r1">1</label>
+        <input type="radio" id="r2" name="r" value="2" th:checked="${selectedR == '2'}"><label for="r2">2</label>
+        <input type="radio" id="r3" name="r" value="3" th:checked="${selectedR == '3'}"><label for="r3">3</label>
+        <input type="radio" id="r4" name="r" value="4" th:checked="${selectedR == '4'}"><label for="r4">4</label>
+        <input type="radio" id="r5" name="r" value="5" th:checked="${selectedR == '5'}"><label for="r5">5</label>
+    </div>
+    </fieldset>
+    <p id="errorMessage" th:text="${error}"></p>
+    <button type="submit">Проверить</button>
+</form>
+</div>
+<form id="graphForm" method="post" th:action="@{/check}" hidden>
+    <input type="hidden" name="x">
+    <input type="hidden" name="y">
+    <input type="hidden" name="r">
+    <input type="hidden" name="fromGraph" value="true">
+</form>
+<table>
+    <thead>
+    <tr><th>X</th><th>Y</th><th>R</th><th>Результат</th></tr>
+    </thead>
+    <tbody id="resultBody">
+        <tr th:each="result : ${resultBean.results}">
+            <td th:text="${result.x}"></td>
+            <td th:text="${result.y}"></td>
+            <td th:text="${result.r}"></td>
+            <td th:class="${result.hit ? 'hit' : 'missed'}" th:text="${result.hit ? 'Попадание' : 'Промах'}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<script th:inline="javascript">
+    const savedPoints = [[${resultBean.results}]];
+</script>
+</body>
+</html>

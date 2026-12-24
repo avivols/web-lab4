@@ -1,0 +1,144 @@
+#header {
+    font-family: serif;
+    color: white;
+    font-size: 20px;
+    background-color: #020F38;
+    padding: 1%;
+    margin-bottom: 2%;
+}
+
+#header p {
+    font-size: 24px;
+    margin: 1%;
+}
+
+#pointForm button[type='submit'] {
+    padding: 2%;
+    font-size: 16px;
+    margin-top: 2%;
+    cursor: pointer;
+}
+#pointForm {
+    width: 500px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%
+}
+thead {
+    background-color: #dbdbdb;
+}
+th, td {
+    border: 1px solid black;
+    padding: 1%;
+    text-align: left;
+}
+td.hit::after{
+    content: " :)" ;
+    color: green;
+}
+td.missed::after{
+    content: " :(";
+    color: red;
+}
+
+#resultBody tr:hover{
+    background-color: #eef3fb;
+}
+
+input[type="text"] {
+    padding: 2%;
+    margin: 1%;
+}
+
+body {
+    margin: 0;
+}
+
+#mainContent {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+#errorMessage {
+    color: red;
+    font-size: 20px;
+}
+
+#resultPage {
+    width: 50%;
+    margin: 2% auto;
+}
+
+#resultPage a{
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    background-color: #020F38;
+    color: white;
+    text-decoration: none;
+    font-family: serif;
+    font-size: 18px;
+}
+
+#resultPage a:hover {
+    background-color: #5F8ACE;
+}
+
+#header a {
+    display: inline-block;
+    margin: 0 0 1% 1%;
+    padding: 8px 14px;
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid #ffffff73;
+}
+
+#header a:hover,
+#header a:focus-visible {
+    background-color: #ffffff1f;
+    border-color: white;
+}
+
+#clearModal:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: #00000066;
+}
+
+.modalContent {
+    padding: 20px;
+    background-color: white;
+}
+
+.statistics {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin: 32px auto;
+    text-align: center;
+}
+
+.statisticsTable {
+    width: 100%;
+    margin-bottom: 20px;
+
+}
+
+#openClearModal {
+    padding: 8px 14px;
+    color: #020f38;
+    background-color: white;
+    border: 1px solid #020f38;
+    font: inherit;
+    cursor: pointer;
+}
+
+#openClearModal:hover {
+    background-color: #f0f4fa;
+}
